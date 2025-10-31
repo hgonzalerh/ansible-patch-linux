@@ -1,7 +1,6 @@
 - hosts: all
   become: true
   tasks:
-
     - name: Gather pre-patch package facts
       ansible.builtin.package_facts:
         manager: auto
@@ -15,9 +14,9 @@
         list: updates
       register: candidates
 
-    - name: Show candidates
+    - name: Show how many packages are candidates to update
       ansible.builtin.debug:
-        var: candidates
+        msg: "{{ candidates.results | count }}"
         
     - name: Patch all packages
       ansible.builtin.dnf:
